@@ -1,0 +1,2128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT vs FlickSkill Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #fafafa;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #f5f5f5;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        th {
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .rank-cell {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .number-cell {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .diff-positive {
+            color: #2e7d32;
+        }
+        
+        .diff-negative {
+            color: #c62828;
+        }
+        
+        .diff-neutral {
+            color: #666;
+        }
+        
+        .top-10 {
+            background-color: #fffbf0;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: #1a1a1a;
+        }
+        
+        .tab.active {
+            color: #1a1a1a;
+            border-bottom-color: #4a90e2;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1565c0;
+        }
+        
+        .info-box p {
+            font-size: 13px;
+            color: #0d47a1;
+            line-height: 1.5;
+        }
+        
+        .tech-section {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .tech-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .tech-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 16px 0 8px 0;
+            color: #333;
+        }
+        
+        .tech-section p, .tech-section li {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .tech-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+        
+        .comparison-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px;
+        }
+        
+        .comparison-card h4 {
+            margin-top: 0;
+            color: #1a1a1a;
+        }
+        
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .formula {
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-left: 3px solid #4a90e2;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 TrueSkill Through Time Experiment</h1>
+        <div class="subtitle">Comparing TTT algorithms with current FlickSkill rankings</div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Tournaments Analyzed</div>
+                <div class="stat-value">61</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Players Rated</div>
+                <div class="stat-value">1179</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Date Range</div>
+                <div class="stat-value" style="font-size: 16px; padding-top: 6px;">
+                    2022 - 2019
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="info-box">
+                <h3>About This Experiment</h3>
+                <p>
+                    <strong>Data Scope:</strong> This analysis uses <strong>61 singles tournaments only</strong> from 2022 to 2019, matching your FlickSkill approach of excluding doubles from individual skill ratings.
+                </p>
+                <p>
+                    This report compares three TrueSkill Through Time (TTT) configurations with your current FlickSkill (standard TrueSkill) ratings.
+                    TTT uses "smoothing" instead of "filtering", meaning it processes all matches as one Bayesian network and propagates 
+                    information both forward and backward through time. This can provide more accurate historical ratings but is computationally expensive.
+                </p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Technical Summary: TrueSkill vs TrueSkill Through Time</h2>
+            
+            <div class="tech-section">
+                <h3>🎯 Core Difference: Filtering vs Smoothing</h3>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>TrueSkill (FlickSkill) - Filtering</h4>
+                        <p><strong>How it works:</strong> Processes tournaments sequentially, one at a time, looking only <span class="highlight">backward</span> at past results.</p>
+                        <p><strong>Information flow:</strong> One-directional (forward through time)</p>
+                        <p><strong>Rating updates:</strong> After each tournament, ratings are updated and "locked in" - they never change retroactively</p>
+                        <p><strong>Best for:</strong> Real-time rankings, live matchmaking, forecasting future performance</p>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <h4>TrueSkill Through Time (TTT) - Smoothing</h4>
+                        <p><strong>How it works:</strong> Processes <span class="highlight">all tournaments together</span> as one Bayesian network, propagating information both backward and forward</p>
+                        <p><strong>Information flow:</strong> Bidirectional (throughout entire history)</p>
+                        <p><strong>Rating updates:</strong> Historical ratings can be revised when new tournaments are added (retroactive adjustments)</p>
+                        <p><strong>Best for:</strong> Historical analysis, "GOAT" comparisons, cross-era player evaluation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-section">
+                <h3>📊 Concrete Example: Retroactive Rating Adjustment</h3>
+                
+                <p><strong>Scenario:</strong> Player A defeats Player B at Tournament #5 in 2023. At Tournament #15 in 2024, Player B becomes champion.</p>
+                
+                <h4>TrueSkill (FlickSkill) Behavior:</h4>
+                <ul>
+                    <li>After Tournament #5: Player A gains rating for beating B (based on B's rating at that time)</li>
+                    <li>After Tournament #15: Player B's rating increases significantly for winning</li>
+                    <li><strong>Player A's rating from Tournament #5 DOES NOT change</strong> - it's locked in history</li>
+                    <li>Result: Player A doesn't get retroactive credit for beating someone who later proved to be strong</li>
+                </ul>
+                
+                <h4>TrueSkill Through Time (TTT) Behavior:</h4>
+                <ul>
+                    <li>TTT processes all 15 tournaments together</li>
+                    <li>The algorithm "knows" that Player B became champion at #15</li>
+                    <li><strong>Player A's rating at Tournament #5 is REVISED UPWARD</strong> retroactively</li>
+                    <li>Result: Player A gets full credit for beating a player who proved to be elite</li>
+                </ul>
+                
+                <div class="formula">
+                    <strong>Key Insight:</strong> TTT uses future information to improve past estimates. If you beat someone who later becomes world champion, TTT retroactively recognizes that victory was more significant than initially thought.
+                </div>
+            </div>
+            
+            <div class="tech-section">
+                <h3>⚙️ Key Parameters</h3>
+                
+                <h4>Shared Parameters (Both TrueSkill and TTT):</h4>
+                <ul>
+                    <li><strong>μ (mu):</strong> Mean skill rating. FlickSkill uses 25.0, TTT uses 0.0 (just different scales)</li>
+                    <li><strong>σ (sigma):</strong> Skill uncertainty. FlickSkill uses 8.333, TTT uses 6.0. Lower sigma = higher confidence</li>
+                    <li><strong>β (beta):</strong> Performance variance (how much luck affects outcome). FlickSkill uses 4.166, TTT uses 1.0</li>
+                </ul>
+                
+                <h4>TTT-Specific Parameter:</h4>
+                <ul>
+                    <li><strong>γ (gamma) - Skill Drift:</strong> <span class="highlight">Unique to TTT</span> - controls how much skills change over <strong>calendar time</strong>, even without tournaments</li>
+                    <li>gamma = 0.01 → Conservative (skills change slowly, even over months)</li>
+                    <li>gamma = 0.03 → Moderate (balanced skill evolution)</li>
+                    <li>gamma = 0.05 → Dynamic (skills adapt quickly, accounting for aging/training/decline)</li>
+                </ul>
+                
+                <div class="formula">
+                    Conservative Rating = μ - 3σ
+                    <br>(This is the rating we use for rankings - 99.7% confidence the player is at least this good)
+                </div>
+            </div>
+            
+            <div class="tech-section">
+                <h3>🔄 Processing Workflow Comparison</h3>
+                
+                <h4>FlickSkill (TrueSkill) Processing:</h4>
+                <div class="code-block">
+# Process tournaments sequentially
+for tournament in tournaments_chronological:
+    for player in tournament:
+        player.rating = update_rating(player.rating, tournament_results)
+        # Rating is now "locked" for this tournament
+    save_ratings_to_database()
+                </div>
+                
+                <h4>TTT Processing:</h4>
+                <div class="code-block">
+# Prepare ALL tournaments at once
+composition = [
+    [["Player A"], ["Player B"], ["Player C"]],  # Tournament 1
+    [["Player B"], ["Player A"], ["Player D"]],  # Tournament 2
+    # ... all 61 tournaments
+]
+
+# Create history object with all data
+history = TTT.History(composition, times, sigma=6.0, gamma=0.03)
+
+# Run iterative convergence (propagates info throughout network)
+history.convergence(iterations=10)
+
+# Extract ratings at any point in time
+learning_curves = history.learning_curves()  # Full history for all players
+                </div>
+            </div>
+            
+            <div class="tech-section">
+                <h3>⚖️ Trade-offs Summary</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>TrueSkill (FlickSkill)</th>
+                            <th>TrueSkill Through Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Computation Speed</strong></td>
+                            <td>⚡ Very Fast (~1 second for all data)</td>
+                            <td>🐌 Slow (~30-90 seconds for convergence)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Real-time Updates</strong></td>
+                            <td>✅ Add one tournament instantly</td>
+                            <td>❌ Must reprocess entire history</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Historical Accuracy</strong></td>
+                            <td>⚠️ Good, but order-dependent</td>
+                            <td>✅ More accurate (uses all information)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rating Stability</strong></td>
+                            <td>✅ Ratings never change retroactively</td>
+                            <td>⚠️ Old ratings change when new data added</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cold Start (New Players)</strong></td>
+                            <td>⚠️ High initial uncertainty</td>
+                            <td>✅ Better initial estimates</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cross-Era Comparison</strong></td>
+                            <td>❌ Difficult to compare 2020 vs 2025 players</td>
+                            <td>✅ Designed for cross-era comparisons</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time-Based Skill Evolution</strong></td>
+                            <td>❌ No concept of time between tournaments</td>
+                            <td>✅ Gamma parameter models skill drift over time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tech-section">
+                <h3>💡 When to Use Each System</h3>
+                
+                <h4>Stick with FlickSkill (TrueSkill) if:</h4>
+                <ul>
+                    <li>You need fast, real-time ranking updates</li>
+                    <li>You want stable, deterministic historical ratings</li>
+                    <li>Your ranking system is primarily for current competitive play</li>
+                    <li>You value computational efficiency</li>
+                </ul>
+                
+                <h4>Consider TTT if:</h4>
+                <ul>
+                    <li>You want to answer "Who was the best player of all time?" questions</li>
+                    <li>You need to compare players from different eras fairly</li>
+                    <li>You want to account for skill evolution over calendar time (aging, training, breaks)</li>
+                    <li>You're willing to accept retroactive rating changes for better accuracy</li>
+                    <li>You can afford 30-90 second recalculation times</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Parameter Configurations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Configuration</th>
+                        <th>Sigma (Initial Uncertainty)</th>
+                        <th>Gamma (Skill Drift)</th>
+                        <th>Beta (Performance Variance)</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>TTT Conservative</strong></td>
+                        <td class="number-cell">6.0</td>
+                        <td class="number-cell">0.01</td>
+                        <td class="number-cell">1.0</td>
+                        <td>Low skill drift - ratings change slowly over time</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TTT Moderate</strong></td>
+                        <td class="number-cell">6.0</td>
+                        <td class="number-cell">0.03</td>
+                        <td class="number-cell">1.0</td>
+                        <td>Moderate skill drift - balanced rating evolution</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TTT Dynamic</strong></td>
+                        <td class="number-cell">6.0</td>
+                        <td class="number-cell">0.05</td>
+                        <td class="number-cell">1.0</td>
+                        <td>High skill drift - ratings adapt quickly to changes</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Top 50 Rankings Comparison</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('TTT_Conservative')">TTT Conservative</button>
+                <button class="tab " onclick="showTab('TTT_Moderate')">TTT Moderate</button>
+                <button class="tab " onclick="showTab('TTT_Dynamic')">TTT Dynamic</button>
+
+            </div>
+
+            <div id="TTT_Conservative" class="tab-content active">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TTT Rank</th>
+                            <th>FlickSkill Rank</th>
+                            <th>Rank Change</th>
+                            <th>Player</th>
+                            <th class="number-cell">TTT Rating</th>
+                            <th class="number-cell">FlickSkill Rating</th>
+                            <th class="number-cell">Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">1</td>
+                            <td class="rank-cell">1</td>
+                            <td class="number-cell diff-neutral"><strong>—</strong></td>
+                            <td>Justin Slater</td>
+                            <td class="number-cell">5.93</td>
+                            <td class="number-cell">40.77</td>
+                            <td class="number-cell diff-negative"><strong>-34.8</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">2</td>
+                            <td class="rank-cell">4</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Devon Fortino</td>
+                            <td class="number-cell">5.72</td>
+                            <td class="number-cell">38.89</td>
+                            <td class="number-cell diff-negative"><strong>-33.2</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">3</td>
+                            <td class="rank-cell">2</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Connor Reinman</td>
+                            <td class="number-cell">5.58</td>
+                            <td class="number-cell">40.11</td>
+                            <td class="number-cell diff-negative"><strong>-34.5</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">4</td>
+                            <td class="rank-cell">3</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Andrew Hutchinson</td>
+                            <td class="number-cell">5.48</td>
+                            <td class="number-cell">39.17</td>
+                            <td class="number-cell diff-negative"><strong>-33.7</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">5</td>
+                            <td class="rank-cell">6</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Josh Carrafiello</td>
+                            <td class="number-cell">4.89</td>
+                            <td class="number-cell">36.26</td>
+                            <td class="number-cell diff-negative"><strong>-31.4</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">6</td>
+                            <td class="rank-cell">7</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Shawn Hagarty</td>
+                            <td class="number-cell">4.83</td>
+                            <td class="number-cell">35.88</td>
+                            <td class="number-cell diff-negative"><strong>-31.1</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">7</td>
+                            <td class="rank-cell">8</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jason Beierling</td>
+                            <td class="number-cell">4.41</td>
+                            <td class="number-cell">34.87</td>
+                            <td class="number-cell diff-negative"><strong>-30.5</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">8</td>
+                            <td class="rank-cell">9</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jeremy Tracey</td>
+                            <td class="number-cell">4.05</td>
+                            <td class="number-cell">34.03</td>
+                            <td class="number-cell diff-negative"><strong>-30.0</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">9</td>
+                            <td class="rank-cell">11</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Ray Beierling</td>
+                            <td class="number-cell">3.93</td>
+                            <td class="number-cell">33.85</td>
+                            <td class="number-cell diff-negative"><strong>-29.9</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">10</td>
+                            <td class="rank-cell">14</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Ron Langill</td>
+                            <td class="number-cell">3.64</td>
+                            <td class="number-cell">32.12</td>
+                            <td class="number-cell diff-negative"><strong>-28.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">11</td>
+                            <td class="rank-cell">15</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Robert Bonnett</td>
+                            <td class="number-cell">3.57</td>
+                            <td class="number-cell">31.42</td>
+                            <td class="number-cell diff-negative"><strong>-27.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">12</td>
+                            <td class="rank-cell">5</td>
+                            <td class="number-cell diff-negative"><strong>-7</strong></td>
+                            <td>Tom Curry</td>
+                            <td class="number-cell">3.53</td>
+                            <td class="number-cell">36.99</td>
+                            <td class="number-cell diff-negative"><strong>-33.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">13</td>
+                            <td class="rank-cell">17</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Nolan Tracey</td>
+                            <td class="number-cell">3.39</td>
+                            <td class="number-cell">30.84</td>
+                            <td class="number-cell diff-negative"><strong>-27.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">14</td>
+                            <td class="rank-cell">18</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Darren Carr</td>
+                            <td class="number-cell">3.33</td>
+                            <td class="number-cell">30.67</td>
+                            <td class="number-cell diff-negative"><strong>-27.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">15</td>
+                            <td class="rank-cell">19</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Jon Conrad</td>
+                            <td class="number-cell">3.25</td>
+                            <td class="number-cell">30.60</td>
+                            <td class="number-cell diff-negative"><strong>-27.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">16</td>
+                            <td class="rank-cell">20</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Ryan Buhr</td>
+                            <td class="number-cell">3.24</td>
+                            <td class="number-cell">30.45</td>
+                            <td class="number-cell diff-negative"><strong>-27.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">17</td>
+                            <td class="rank-cell">24</td>
+                            <td class="number-cell diff-positive"><strong>+7</strong></td>
+                            <td>James Medway</td>
+                            <td class="number-cell">3.15</td>
+                            <td class="number-cell">29.42</td>
+                            <td class="number-cell diff-negative"><strong>-26.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">18</td>
+                            <td class="rank-cell">16</td>
+                            <td class="number-cell diff-negative"><strong>-2</strong></td>
+                            <td>Nathan Walsh</td>
+                            <td class="number-cell">3.13</td>
+                            <td class="number-cell">31.00</td>
+                            <td class="number-cell diff-negative"><strong>-27.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">19</td>
+                            <td class="rank-cell">26</td>
+                            <td class="number-cell diff-positive"><strong>+7</strong></td>
+                            <td>Travis Keener</td>
+                            <td class="number-cell">3.12</td>
+                            <td class="number-cell">29.32</td>
+                            <td class="number-cell diff-negative"><strong>-26.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">20</td>
+                            <td class="rank-cell">25</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Simon Dowrick</td>
+                            <td class="number-cell">3.01</td>
+                            <td class="number-cell">29.39</td>
+                            <td class="number-cell diff-negative"><strong>-26.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">21</td>
+                            <td class="rank-cell">30</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Bruce Hartung</td>
+                            <td class="number-cell">2.96</td>
+                            <td class="number-cell">28.70</td>
+                            <td class="number-cell diff-negative"><strong>-25.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">22</td>
+                            <td class="rank-cell">12</td>
+                            <td class="number-cell diff-negative"><strong>-10</strong></td>
+                            <td>Brian Cook</td>
+                            <td class="number-cell">2.92</td>
+                            <td class="number-cell">33.50</td>
+                            <td class="number-cell diff-negative"><strong>-30.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">23</td>
+                            <td class="rank-cell">27</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Reid Tracey</td>
+                            <td class="number-cell">2.89</td>
+                            <td class="number-cell">29.09</td>
+                            <td class="number-cell diff-negative"><strong>-26.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">24</td>
+                            <td class="rank-cell">29</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Kris Flossbach</td>
+                            <td class="number-cell">2.89</td>
+                            <td class="number-cell">28.81</td>
+                            <td class="number-cell diff-negative"><strong>-25.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">25</td>
+                            <td class="rank-cell">21</td>
+                            <td class="number-cell diff-negative"><strong>-4</strong></td>
+                            <td>Jamie Harter</td>
+                            <td class="number-cell">2.81</td>
+                            <td class="number-cell">29.90</td>
+                            <td class="number-cell diff-negative"><strong>-27.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">26</td>
+                            <td class="rank-cell">22</td>
+                            <td class="number-cell diff-negative"><strong>-4</strong></td>
+                            <td>Roy Campbell</td>
+                            <td class="number-cell">2.79</td>
+                            <td class="number-cell">29.54</td>
+                            <td class="number-cell diff-negative"><strong>-26.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">27</td>
+                            <td class="rank-cell">40</td>
+                            <td class="number-cell diff-positive"><strong>+13</strong></td>
+                            <td>Andrew Hartung</td>
+                            <td class="number-cell">2.77</td>
+                            <td class="number-cell">27.83</td>
+                            <td class="number-cell diff-negative"><strong>-25.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">28</td>
+                            <td class="rank-cell">46</td>
+                            <td class="number-cell diff-positive"><strong>+18</strong></td>
+                            <td>Ryotaro Fukuda</td>
+                            <td class="number-cell">2.77</td>
+                            <td class="number-cell">27.28</td>
+                            <td class="number-cell diff-negative"><strong>-24.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">29</td>
+                            <td class="rank-cell">32</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Linder Wendt</td>
+                            <td class="number-cell">2.70</td>
+                            <td class="number-cell">28.61</td>
+                            <td class="number-cell diff-negative"><strong>-25.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">30</td>
+                            <td class="rank-cell">38</td>
+                            <td class="number-cell diff-positive"><strong>+8</strong></td>
+                            <td>Jeff McKeen</td>
+                            <td class="number-cell">2.69</td>
+                            <td class="number-cell">27.97</td>
+                            <td class="number-cell diff-negative"><strong>-25.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">31</td>
+                            <td class="rank-cell">34</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Mike McTague</td>
+                            <td class="number-cell">2.68</td>
+                            <td class="number-cell">28.42</td>
+                            <td class="number-cell diff-negative"><strong>-25.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">32</td>
+                            <td class="rank-cell">10</td>
+                            <td class="number-cell diff-negative"><strong>-22</strong></td>
+                            <td>Steve Burrows</td>
+                            <td class="number-cell">2.64</td>
+                            <td class="number-cell">33.93</td>
+                            <td class="number-cell diff-negative"><strong>-31.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">33</td>
+                            <td class="rank-cell">23</td>
+                            <td class="number-cell diff-negative"><strong>-10</strong></td>
+                            <td>çdm Huszrik</td>
+                            <td class="number-cell">2.60</td>
+                            <td class="number-cell">29.54</td>
+                            <td class="number-cell diff-negative"><strong>-26.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">34</td>
+                            <td class="rank-cell">31</td>
+                            <td class="number-cell diff-negative"><strong>-3</strong></td>
+                            <td>Eric Mammen</td>
+                            <td class="number-cell">2.53</td>
+                            <td class="number-cell">28.64</td>
+                            <td class="number-cell diff-negative"><strong>-26.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">35</td>
+                            <td class="rank-cell">41</td>
+                            <td class="number-cell diff-positive"><strong>+6</strong></td>
+                            <td>Matt Brown</td>
+                            <td class="number-cell">2.49</td>
+                            <td class="number-cell">27.69</td>
+                            <td class="number-cell diff-negative"><strong>-25.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">36</td>
+                            <td class="rank-cell">39</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Raymond Kappes</td>
+                            <td class="number-cell">2.45</td>
+                            <td class="number-cell">27.92</td>
+                            <td class="number-cell diff-negative"><strong>-25.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">37</td>
+                            <td class="rank-cell">13</td>
+                            <td class="number-cell diff-negative"><strong>-24</strong></td>
+                            <td>Mike Ray</td>
+                            <td class="number-cell">2.43</td>
+                            <td class="number-cell">32.48</td>
+                            <td class="number-cell diff-negative"><strong>-30.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">38</td>
+                            <td class="rank-cell">69</td>
+                            <td class="number-cell diff-positive"><strong>+31</strong></td>
+                            <td>Jeff Fuhr</td>
+                            <td class="number-cell">2.43</td>
+                            <td class="number-cell">24.78</td>
+                            <td class="number-cell diff-negative"><strong>-22.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">39</td>
+                            <td class="rank-cell">43</td>
+                            <td class="number-cell diff-positive"><strong>+4</strong></td>
+                            <td>Darin Van Gammeren</td>
+                            <td class="number-cell">2.41</td>
+                            <td class="number-cell">27.59</td>
+                            <td class="number-cell diff-negative"><strong>-25.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">40</td>
+                            <td class="rank-cell">45</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Marc Ponzio</td>
+                            <td class="number-cell">2.36</td>
+                            <td class="number-cell">27.31</td>
+                            <td class="number-cell diff-negative"><strong>-25.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">41</td>
+                            <td class="rank-cell">50</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Eric Miltenburg</td>
+                            <td class="number-cell">2.27</td>
+                            <td class="number-cell">27.09</td>
+                            <td class="number-cell diff-negative"><strong>-24.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">42</td>
+                            <td class="rank-cell">52</td>
+                            <td class="number-cell diff-positive"><strong>+10</strong></td>
+                            <td>Tom Johnston</td>
+                            <td class="number-cell">2.22</td>
+                            <td class="number-cell">26.64</td>
+                            <td class="number-cell diff-negative"><strong>-24.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">43</td>
+                            <td class="rank-cell">54</td>
+                            <td class="number-cell diff-positive"><strong>+11</strong></td>
+                            <td>Fred Slater</td>
+                            <td class="number-cell">2.17</td>
+                            <td class="number-cell">26.56</td>
+                            <td class="number-cell diff-negative"><strong>-24.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">44</td>
+                            <td class="rank-cell">64</td>
+                            <td class="number-cell diff-positive"><strong>+20</strong></td>
+                            <td>Noel Redmond</td>
+                            <td class="number-cell">2.16</td>
+                            <td class="number-cell">25.15</td>
+                            <td class="number-cell diff-negative"><strong>-23.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">45</td>
+                            <td class="rank-cell">35</td>
+                            <td class="number-cell diff-negative"><strong>-10</strong></td>
+                            <td>Mark Harper</td>
+                            <td class="number-cell">2.14</td>
+                            <td class="number-cell">28.36</td>
+                            <td class="number-cell diff-negative"><strong>-26.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">46</td>
+                            <td class="rank-cell">44</td>
+                            <td class="number-cell diff-negative"><strong>-2</strong></td>
+                            <td>Sander Brugman</td>
+                            <td class="number-cell">2.07</td>
+                            <td class="number-cell">27.39</td>
+                            <td class="number-cell diff-negative"><strong>-25.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">47</td>
+                            <td class="rank-cell">36</td>
+                            <td class="number-cell diff-negative"><strong>-11</strong></td>
+                            <td>Krisztin Berzlnovich</td>
+                            <td class="number-cell">2.06</td>
+                            <td class="number-cell">28.17</td>
+                            <td class="number-cell diff-negative"><strong>-26.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">48</td>
+                            <td class="rank-cell">59</td>
+                            <td class="number-cell diff-positive"><strong>+11</strong></td>
+                            <td>Patrick Ten Eyck</td>
+                            <td class="number-cell">2.04</td>
+                            <td class="number-cell">25.67</td>
+                            <td class="number-cell diff-negative"><strong>-23.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">49</td>
+                            <td class="rank-cell">75</td>
+                            <td class="number-cell diff-positive"><strong>+26</strong></td>
+                            <td>Trevor Grasby</td>
+                            <td class="number-cell">2.03</td>
+                            <td class="number-cell">24.06</td>
+                            <td class="number-cell diff-negative"><strong>-22.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">50</td>
+                            <td class="rank-cell">57</td>
+                            <td class="number-cell diff-positive"><strong>+7</strong></td>
+                            <td>Clare Kuepfer</td>
+                            <td class="number-cell">2.00</td>
+                            <td class="number-cell">26.17</td>
+                            <td class="number-cell diff-negative"><strong>-24.2</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="TTT_Moderate" class="tab-content ">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TTT Rank</th>
+                            <th>FlickSkill Rank</th>
+                            <th>Rank Change</th>
+                            <th>Player</th>
+                            <th class="number-cell">TTT Rating</th>
+                            <th class="number-cell">FlickSkill Rating</th>
+                            <th class="number-cell">Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">1</td>
+                            <td class="rank-cell">4</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Devon Fortino</td>
+                            <td class="number-cell">6.24</td>
+                            <td class="number-cell">38.89</td>
+                            <td class="number-cell diff-negative"><strong>-32.6</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">2</td>
+                            <td class="rank-cell">1</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Justin Slater</td>
+                            <td class="number-cell">6.09</td>
+                            <td class="number-cell">40.77</td>
+                            <td class="number-cell diff-negative"><strong>-34.7</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">3</td>
+                            <td class="rank-cell">3</td>
+                            <td class="number-cell diff-neutral"><strong>—</strong></td>
+                            <td>Andrew Hutchinson</td>
+                            <td class="number-cell">5.48</td>
+                            <td class="number-cell">39.17</td>
+                            <td class="number-cell diff-negative"><strong>-33.7</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">4</td>
+                            <td class="rank-cell">6</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Josh Carrafiello</td>
+                            <td class="number-cell">5.32</td>
+                            <td class="number-cell">36.26</td>
+                            <td class="number-cell diff-negative"><strong>-30.9</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">5</td>
+                            <td class="rank-cell">7</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Shawn Hagarty</td>
+                            <td class="number-cell">5.21</td>
+                            <td class="number-cell">35.88</td>
+                            <td class="number-cell diff-negative"><strong>-30.7</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">6</td>
+                            <td class="rank-cell">2</td>
+                            <td class="number-cell diff-negative"><strong>-4</strong></td>
+                            <td>Connor Reinman</td>
+                            <td class="number-cell">5.08</td>
+                            <td class="number-cell">40.11</td>
+                            <td class="number-cell diff-negative"><strong>-35.0</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">7</td>
+                            <td class="rank-cell">8</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jason Beierling</td>
+                            <td class="number-cell">4.58</td>
+                            <td class="number-cell">34.87</td>
+                            <td class="number-cell diff-negative"><strong>-30.3</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">8</td>
+                            <td class="rank-cell">9</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jeremy Tracey</td>
+                            <td class="number-cell">3.97</td>
+                            <td class="number-cell">34.03</td>
+                            <td class="number-cell diff-negative"><strong>-30.1</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">9</td>
+                            <td class="rank-cell">15</td>
+                            <td class="number-cell diff-positive"><strong>+6</strong></td>
+                            <td>Robert Bonnett</td>
+                            <td class="number-cell">3.65</td>
+                            <td class="number-cell">31.42</td>
+                            <td class="number-cell diff-negative"><strong>-27.8</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">10</td>
+                            <td class="rank-cell">11</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Ray Beierling</td>
+                            <td class="number-cell">3.56</td>
+                            <td class="number-cell">33.85</td>
+                            <td class="number-cell diff-negative"><strong>-30.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">11</td>
+                            <td class="rank-cell">20</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Ryan Buhr</td>
+                            <td class="number-cell">3.55</td>
+                            <td class="number-cell">30.45</td>
+                            <td class="number-cell diff-negative"><strong>-26.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">12</td>
+                            <td class="rank-cell">5</td>
+                            <td class="number-cell diff-negative"><strong>-7</strong></td>
+                            <td>Tom Curry</td>
+                            <td class="number-cell">3.44</td>
+                            <td class="number-cell">36.99</td>
+                            <td class="number-cell diff-negative"><strong>-33.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">13</td>
+                            <td class="rank-cell">18</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Darren Carr</td>
+                            <td class="number-cell">3.34</td>
+                            <td class="number-cell">30.67</td>
+                            <td class="number-cell diff-negative"><strong>-27.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">14</td>
+                            <td class="rank-cell">24</td>
+                            <td class="number-cell diff-positive"><strong>+10</strong></td>
+                            <td>James Medway</td>
+                            <td class="number-cell">3.32</td>
+                            <td class="number-cell">29.42</td>
+                            <td class="number-cell diff-negative"><strong>-26.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">15</td>
+                            <td class="rank-cell">14</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Ron Langill</td>
+                            <td class="number-cell">3.32</td>
+                            <td class="number-cell">32.12</td>
+                            <td class="number-cell diff-negative"><strong>-28.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">16</td>
+                            <td class="rank-cell">17</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Nolan Tracey</td>
+                            <td class="number-cell">3.27</td>
+                            <td class="number-cell">30.84</td>
+                            <td class="number-cell diff-negative"><strong>-27.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">17</td>
+                            <td class="rank-cell">26</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Travis Keener</td>
+                            <td class="number-cell">3.18</td>
+                            <td class="number-cell">29.32</td>
+                            <td class="number-cell diff-negative"><strong>-26.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">18</td>
+                            <td class="rank-cell">46</td>
+                            <td class="number-cell diff-positive"><strong>+28</strong></td>
+                            <td>Ryotaro Fukuda</td>
+                            <td class="number-cell">3.06</td>
+                            <td class="number-cell">27.28</td>
+                            <td class="number-cell diff-negative"><strong>-24.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">19</td>
+                            <td class="rank-cell">21</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Jamie Harter</td>
+                            <td class="number-cell">2.99</td>
+                            <td class="number-cell">29.90</td>
+                            <td class="number-cell diff-negative"><strong>-26.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">20</td>
+                            <td class="rank-cell">25</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Simon Dowrick</td>
+                            <td class="number-cell">2.98</td>
+                            <td class="number-cell">29.39</td>
+                            <td class="number-cell diff-negative"><strong>-26.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">21</td>
+                            <td class="rank-cell">29</td>
+                            <td class="number-cell diff-positive"><strong>+8</strong></td>
+                            <td>Kris Flossbach</td>
+                            <td class="number-cell">2.97</td>
+                            <td class="number-cell">28.81</td>
+                            <td class="number-cell diff-negative"><strong>-25.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">22</td>
+                            <td class="rank-cell">32</td>
+                            <td class="number-cell diff-positive"><strong>+10</strong></td>
+                            <td>Linder Wendt</td>
+                            <td class="number-cell">2.90</td>
+                            <td class="number-cell">28.61</td>
+                            <td class="number-cell diff-negative"><strong>-25.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">23</td>
+                            <td class="rank-cell">38</td>
+                            <td class="number-cell diff-positive"><strong>+15</strong></td>
+                            <td>Jeff McKeen</td>
+                            <td class="number-cell">2.90</td>
+                            <td class="number-cell">27.97</td>
+                            <td class="number-cell diff-negative"><strong>-25.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">24</td>
+                            <td class="rank-cell">19</td>
+                            <td class="number-cell diff-negative"><strong>-5</strong></td>
+                            <td>Jon Conrad</td>
+                            <td class="number-cell">2.84</td>
+                            <td class="number-cell">30.60</td>
+                            <td class="number-cell diff-negative"><strong>-27.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">25</td>
+                            <td class="rank-cell">30</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Bruce Hartung</td>
+                            <td class="number-cell">2.83</td>
+                            <td class="number-cell">28.70</td>
+                            <td class="number-cell diff-negative"><strong>-25.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">26</td>
+                            <td class="rank-cell">69</td>
+                            <td class="number-cell diff-positive"><strong>+43</strong></td>
+                            <td>Jeff Fuhr</td>
+                            <td class="number-cell">2.83</td>
+                            <td class="number-cell">24.78</td>
+                            <td class="number-cell diff-negative"><strong>-22.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">27</td>
+                            <td class="rank-cell">43</td>
+                            <td class="number-cell diff-positive"><strong>+16</strong></td>
+                            <td>Darin Van Gammeren</td>
+                            <td class="number-cell">2.82</td>
+                            <td class="number-cell">27.59</td>
+                            <td class="number-cell diff-negative"><strong>-24.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">28</td>
+                            <td class="rank-cell">40</td>
+                            <td class="number-cell diff-positive"><strong>+12</strong></td>
+                            <td>Andrew Hartung</td>
+                            <td class="number-cell">2.81</td>
+                            <td class="number-cell">27.83</td>
+                            <td class="number-cell diff-negative"><strong>-25.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">29</td>
+                            <td class="rank-cell">34</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Mike McTague</td>
+                            <td class="number-cell">2.81</td>
+                            <td class="number-cell">28.42</td>
+                            <td class="number-cell diff-negative"><strong>-25.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">30</td>
+                            <td class="rank-cell">31</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Eric Mammen</td>
+                            <td class="number-cell">2.79</td>
+                            <td class="number-cell">28.64</td>
+                            <td class="number-cell diff-negative"><strong>-25.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">31</td>
+                            <td class="rank-cell">12</td>
+                            <td class="number-cell diff-negative"><strong>-19</strong></td>
+                            <td>Brian Cook</td>
+                            <td class="number-cell">2.75</td>
+                            <td class="number-cell">33.50</td>
+                            <td class="number-cell diff-negative"><strong>-30.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">32</td>
+                            <td class="rank-cell">10</td>
+                            <td class="number-cell diff-negative"><strong>-22</strong></td>
+                            <td>Steve Burrows</td>
+                            <td class="number-cell">2.72</td>
+                            <td class="number-cell">33.93</td>
+                            <td class="number-cell diff-negative"><strong>-31.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">33</td>
+                            <td class="rank-cell">27</td>
+                            <td class="number-cell diff-negative"><strong>-6</strong></td>
+                            <td>Reid Tracey</td>
+                            <td class="number-cell">2.65</td>
+                            <td class="number-cell">29.09</td>
+                            <td class="number-cell diff-negative"><strong>-26.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">34</td>
+                            <td class="rank-cell">23</td>
+                            <td class="number-cell diff-negative"><strong>-11</strong></td>
+                            <td>çdm Huszrik</td>
+                            <td class="number-cell">2.56</td>
+                            <td class="number-cell">29.54</td>
+                            <td class="number-cell diff-negative"><strong>-27.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">35</td>
+                            <td class="rank-cell">35</td>
+                            <td class="number-cell diff-neutral"><strong>—</strong></td>
+                            <td>Mark Harper</td>
+                            <td class="number-cell">2.49</td>
+                            <td class="number-cell">28.36</td>
+                            <td class="number-cell diff-negative"><strong>-25.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">36</td>
+                            <td class="rank-cell">75</td>
+                            <td class="number-cell diff-positive"><strong>+39</strong></td>
+                            <td>Trevor Grasby</td>
+                            <td class="number-cell">2.48</td>
+                            <td class="number-cell">24.06</td>
+                            <td class="number-cell diff-negative"><strong>-21.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">37</td>
+                            <td class="rank-cell">45</td>
+                            <td class="number-cell diff-positive"><strong>+8</strong></td>
+                            <td>Marc Ponzio</td>
+                            <td class="number-cell">2.48</td>
+                            <td class="number-cell">27.31</td>
+                            <td class="number-cell diff-negative"><strong>-24.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">38</td>
+                            <td class="rank-cell">13</td>
+                            <td class="number-cell diff-negative"><strong>-25</strong></td>
+                            <td>Mike Ray</td>
+                            <td class="number-cell">2.42</td>
+                            <td class="number-cell">32.48</td>
+                            <td class="number-cell diff-negative"><strong>-30.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">39</td>
+                            <td class="rank-cell">36</td>
+                            <td class="number-cell diff-negative"><strong>-3</strong></td>
+                            <td>Krisztin Berzlnovich</td>
+                            <td class="number-cell">2.34</td>
+                            <td class="number-cell">28.17</td>
+                            <td class="number-cell diff-negative"><strong>-25.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">40</td>
+                            <td class="rank-cell">64</td>
+                            <td class="number-cell diff-positive"><strong>+24</strong></td>
+                            <td>Noel Redmond</td>
+                            <td class="number-cell">2.33</td>
+                            <td class="number-cell">25.15</td>
+                            <td class="number-cell diff-negative"><strong>-22.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">41</td>
+                            <td class="rank-cell">16</td>
+                            <td class="number-cell diff-negative"><strong>-25</strong></td>
+                            <td>Nathan Walsh</td>
+                            <td class="number-cell">2.31</td>
+                            <td class="number-cell">31.00</td>
+                            <td class="number-cell diff-negative"><strong>-28.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">42</td>
+                            <td class="rank-cell">41</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Matt Brown</td>
+                            <td class="number-cell">2.28</td>
+                            <td class="number-cell">27.69</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">43</td>
+                            <td class="rank-cell">44</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Sander Brugman</td>
+                            <td class="number-cell">2.25</td>
+                            <td class="number-cell">27.39</td>
+                            <td class="number-cell diff-negative"><strong>-25.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">44</td>
+                            <td class="rank-cell">98</td>
+                            <td class="number-cell diff-positive"><strong>+54</strong></td>
+                            <td>Wouter Kool</td>
+                            <td class="number-cell">2.12</td>
+                            <td class="number-cell">22.33</td>
+                            <td class="number-cell diff-negative"><strong>-20.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">45</td>
+                            <td class="rank-cell">59</td>
+                            <td class="number-cell diff-positive"><strong>+14</strong></td>
+                            <td>Patrick Ten Eyck</td>
+                            <td class="number-cell">2.08</td>
+                            <td class="number-cell">25.67</td>
+                            <td class="number-cell diff-negative"><strong>-23.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">46</td>
+                            <td class="rank-cell">89</td>
+                            <td class="number-cell diff-positive"><strong>+43</strong></td>
+                            <td>Gerald Kuepfer</td>
+                            <td class="number-cell">2.03</td>
+                            <td class="number-cell">23.00</td>
+                            <td class="number-cell diff-negative"><strong>-21.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">47</td>
+                            <td class="rank-cell">72</td>
+                            <td class="number-cell diff-positive"><strong>+25</strong></td>
+                            <td>Garret Tracey</td>
+                            <td class="number-cell">1.96</td>
+                            <td class="number-cell">24.56</td>
+                            <td class="number-cell diff-negative"><strong>-22.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">48</td>
+                            <td class="rank-cell">22</td>
+                            <td class="number-cell diff-negative"><strong>-26</strong></td>
+                            <td>Roy Campbell</td>
+                            <td class="number-cell">1.95</td>
+                            <td class="number-cell">29.54</td>
+                            <td class="number-cell diff-negative"><strong>-27.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">49</td>
+                            <td class="rank-cell">50</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Eric Miltenburg</td>
+                            <td class="number-cell">1.94</td>
+                            <td class="number-cell">27.09</td>
+                            <td class="number-cell diff-negative"><strong>-25.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">50</td>
+                            <td class="rank-cell">68</td>
+                            <td class="number-cell diff-positive"><strong>+18</strong></td>
+                            <td>Tyson Kuepfer</td>
+                            <td class="number-cell">1.90</td>
+                            <td class="number-cell">24.97</td>
+                            <td class="number-cell diff-negative"><strong>-23.1</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="TTT_Dynamic" class="tab-content ">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TTT Rank</th>
+                            <th>FlickSkill Rank</th>
+                            <th>Rank Change</th>
+                            <th>Player</th>
+                            <th class="number-cell">TTT Rating</th>
+                            <th class="number-cell">FlickSkill Rating</th>
+                            <th class="number-cell">Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">1</td>
+                            <td class="rank-cell">4</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Devon Fortino</td>
+                            <td class="number-cell">6.81</td>
+                            <td class="number-cell">38.89</td>
+                            <td class="number-cell diff-negative"><strong>-32.1</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">2</td>
+                            <td class="rank-cell">1</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Justin Slater</td>
+                            <td class="number-cell">6.38</td>
+                            <td class="number-cell">40.77</td>
+                            <td class="number-cell diff-negative"><strong>-34.4</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">3</td>
+                            <td class="rank-cell">6</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Josh Carrafiello</td>
+                            <td class="number-cell">5.72</td>
+                            <td class="number-cell">36.26</td>
+                            <td class="number-cell diff-negative"><strong>-30.5</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">4</td>
+                            <td class="rank-cell">7</td>
+                            <td class="number-cell diff-positive"><strong>+3</strong></td>
+                            <td>Shawn Hagarty</td>
+                            <td class="number-cell">5.66</td>
+                            <td class="number-cell">35.88</td>
+                            <td class="number-cell diff-negative"><strong>-30.2</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">5</td>
+                            <td class="rank-cell">3</td>
+                            <td class="number-cell diff-negative"><strong>-2</strong></td>
+                            <td>Andrew Hutchinson</td>
+                            <td class="number-cell">5.63</td>
+                            <td class="number-cell">39.17</td>
+                            <td class="number-cell diff-negative"><strong>-33.5</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">6</td>
+                            <td class="rank-cell">2</td>
+                            <td class="number-cell diff-negative"><strong>-4</strong></td>
+                            <td>Connor Reinman</td>
+                            <td class="number-cell">4.86</td>
+                            <td class="number-cell">40.11</td>
+                            <td class="number-cell diff-negative"><strong>-35.3</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">7</td>
+                            <td class="rank-cell">8</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jason Beierling</td>
+                            <td class="number-cell">4.78</td>
+                            <td class="number-cell">34.87</td>
+                            <td class="number-cell diff-negative"><strong>-30.1</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">8</td>
+                            <td class="rank-cell">9</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jeremy Tracey</td>
+                            <td class="number-cell">4.25</td>
+                            <td class="number-cell">34.03</td>
+                            <td class="number-cell diff-negative"><strong>-29.8</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">9</td>
+                            <td class="rank-cell">15</td>
+                            <td class="number-cell diff-positive"><strong>+6</strong></td>
+                            <td>Robert Bonnett</td>
+                            <td class="number-cell">3.98</td>
+                            <td class="number-cell">31.42</td>
+                            <td class="number-cell diff-negative"><strong>-27.4</strong></td>
+                        </tr>
+
+                        <tr class="top-10">
+                            <td class="rank-cell">10</td>
+                            <td class="rank-cell">20</td>
+                            <td class="number-cell diff-positive"><strong>+10</strong></td>
+                            <td>Ryan Buhr</td>
+                            <td class="number-cell">3.87</td>
+                            <td class="number-cell">30.45</td>
+                            <td class="number-cell diff-negative"><strong>-26.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">11</td>
+                            <td class="rank-cell">24</td>
+                            <td class="number-cell diff-positive"><strong>+13</strong></td>
+                            <td>James Medway</td>
+                            <td class="number-cell">3.71</td>
+                            <td class="number-cell">29.42</td>
+                            <td class="number-cell diff-negative"><strong>-25.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">12</td>
+                            <td class="rank-cell">11</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Ray Beierling</td>
+                            <td class="number-cell">3.66</td>
+                            <td class="number-cell">33.85</td>
+                            <td class="number-cell diff-negative"><strong>-30.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">13</td>
+                            <td class="rank-cell">18</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Darren Carr</td>
+                            <td class="number-cell">3.59</td>
+                            <td class="number-cell">30.67</td>
+                            <td class="number-cell diff-negative"><strong>-27.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">14</td>
+                            <td class="rank-cell">5</td>
+                            <td class="number-cell diff-negative"><strong>-9</strong></td>
+                            <td>Tom Curry</td>
+                            <td class="number-cell">3.57</td>
+                            <td class="number-cell">36.99</td>
+                            <td class="number-cell diff-negative"><strong>-33.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">15</td>
+                            <td class="rank-cell">17</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Nolan Tracey</td>
+                            <td class="number-cell">3.43</td>
+                            <td class="number-cell">30.84</td>
+                            <td class="number-cell diff-negative"><strong>-27.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">16</td>
+                            <td class="rank-cell">46</td>
+                            <td class="number-cell diff-positive"><strong>+30</strong></td>
+                            <td>Ryotaro Fukuda</td>
+                            <td class="number-cell">3.40</td>
+                            <td class="number-cell">27.28</td>
+                            <td class="number-cell diff-negative"><strong>-23.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">17</td>
+                            <td class="rank-cell">26</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Travis Keener</td>
+                            <td class="number-cell">3.34</td>
+                            <td class="number-cell">29.32</td>
+                            <td class="number-cell diff-negative"><strong>-26.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">18</td>
+                            <td class="rank-cell">43</td>
+                            <td class="number-cell diff-positive"><strong>+25</strong></td>
+                            <td>Darin Van Gammeren</td>
+                            <td class="number-cell">3.32</td>
+                            <td class="number-cell">27.59</td>
+                            <td class="number-cell diff-negative"><strong>-24.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">19</td>
+                            <td class="rank-cell">69</td>
+                            <td class="number-cell diff-positive"><strong>+50</strong></td>
+                            <td>Jeff Fuhr</td>
+                            <td class="number-cell">3.29</td>
+                            <td class="number-cell">24.78</td>
+                            <td class="number-cell diff-negative"><strong>-21.5</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">20</td>
+                            <td class="rank-cell">21</td>
+                            <td class="number-cell diff-positive"><strong>+1</strong></td>
+                            <td>Jamie Harter</td>
+                            <td class="number-cell">3.27</td>
+                            <td class="number-cell">29.90</td>
+                            <td class="number-cell diff-negative"><strong>-26.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">21</td>
+                            <td class="rank-cell">29</td>
+                            <td class="number-cell diff-positive"><strong>+8</strong></td>
+                            <td>Kris Flossbach</td>
+                            <td class="number-cell">3.24</td>
+                            <td class="number-cell">28.81</td>
+                            <td class="number-cell diff-negative"><strong>-25.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">22</td>
+                            <td class="rank-cell">32</td>
+                            <td class="number-cell diff-positive"><strong>+10</strong></td>
+                            <td>Linder Wendt</td>
+                            <td class="number-cell">3.22</td>
+                            <td class="number-cell">28.61</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">23</td>
+                            <td class="rank-cell">14</td>
+                            <td class="number-cell diff-negative"><strong>-9</strong></td>
+                            <td>Ron Langill</td>
+                            <td class="number-cell">3.20</td>
+                            <td class="number-cell">32.12</td>
+                            <td class="number-cell diff-negative"><strong>-28.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">24</td>
+                            <td class="rank-cell">38</td>
+                            <td class="number-cell diff-positive"><strong>+14</strong></td>
+                            <td>Jeff McKeen</td>
+                            <td class="number-cell">3.17</td>
+                            <td class="number-cell">27.97</td>
+                            <td class="number-cell diff-negative"><strong>-24.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">25</td>
+                            <td class="rank-cell">25</td>
+                            <td class="number-cell diff-neutral"><strong>—</strong></td>
+                            <td>Simon Dowrick</td>
+                            <td class="number-cell">3.14</td>
+                            <td class="number-cell">29.39</td>
+                            <td class="number-cell diff-negative"><strong>-26.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">26</td>
+                            <td class="rank-cell">31</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Eric Mammen</td>
+                            <td class="number-cell">3.08</td>
+                            <td class="number-cell">28.64</td>
+                            <td class="number-cell diff-negative"><strong>-25.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">27</td>
+                            <td class="rank-cell">75</td>
+                            <td class="number-cell diff-positive"><strong>+48</strong></td>
+                            <td>Trevor Grasby</td>
+                            <td class="number-cell">3.00</td>
+                            <td class="number-cell">24.06</td>
+                            <td class="number-cell diff-negative"><strong>-21.1</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">28</td>
+                            <td class="rank-cell">34</td>
+                            <td class="number-cell diff-positive"><strong>+6</strong></td>
+                            <td>Mike McTague</td>
+                            <td class="number-cell">2.99</td>
+                            <td class="number-cell">28.42</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">29</td>
+                            <td class="rank-cell">40</td>
+                            <td class="number-cell diff-positive"><strong>+11</strong></td>
+                            <td>Andrew Hartung</td>
+                            <td class="number-cell">2.98</td>
+                            <td class="number-cell">27.83</td>
+                            <td class="number-cell diff-negative"><strong>-24.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">30</td>
+                            <td class="rank-cell">35</td>
+                            <td class="number-cell diff-positive"><strong>+5</strong></td>
+                            <td>Mark Harper</td>
+                            <td class="number-cell">2.95</td>
+                            <td class="number-cell">28.36</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">31</td>
+                            <td class="rank-cell">10</td>
+                            <td class="number-cell diff-negative"><strong>-21</strong></td>
+                            <td>Steve Burrows</td>
+                            <td class="number-cell">2.94</td>
+                            <td class="number-cell">33.93</td>
+                            <td class="number-cell diff-negative"><strong>-31.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">32</td>
+                            <td class="rank-cell">30</td>
+                            <td class="number-cell diff-negative"><strong>-2</strong></td>
+                            <td>Bruce Hartung</td>
+                            <td class="number-cell">2.86</td>
+                            <td class="number-cell">28.70</td>
+                            <td class="number-cell diff-negative"><strong>-25.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">33</td>
+                            <td class="rank-cell">27</td>
+                            <td class="number-cell diff-negative"><strong>-6</strong></td>
+                            <td>Reid Tracey</td>
+                            <td class="number-cell">2.81</td>
+                            <td class="number-cell">29.09</td>
+                            <td class="number-cell diff-negative"><strong>-26.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">34</td>
+                            <td class="rank-cell">12</td>
+                            <td class="number-cell diff-negative"><strong>-22</strong></td>
+                            <td>Brian Cook</td>
+                            <td class="number-cell">2.80</td>
+                            <td class="number-cell">33.50</td>
+                            <td class="number-cell diff-negative"><strong>-30.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">35</td>
+                            <td class="rank-cell">19</td>
+                            <td class="number-cell diff-negative"><strong>-16</strong></td>
+                            <td>Jon Conrad</td>
+                            <td class="number-cell">2.79</td>
+                            <td class="number-cell">30.60</td>
+                            <td class="number-cell diff-negative"><strong>-27.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">36</td>
+                            <td class="rank-cell">45</td>
+                            <td class="number-cell diff-positive"><strong>+9</strong></td>
+                            <td>Marc Ponzio</td>
+                            <td class="number-cell">2.72</td>
+                            <td class="number-cell">27.31</td>
+                            <td class="number-cell diff-negative"><strong>-24.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">37</td>
+                            <td class="rank-cell">36</td>
+                            <td class="number-cell diff-negative"><strong>-1</strong></td>
+                            <td>Krisztin Berzlnovich</td>
+                            <td class="number-cell">2.72</td>
+                            <td class="number-cell">28.17</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">38</td>
+                            <td class="rank-cell">98</td>
+                            <td class="number-cell diff-positive"><strong>+60</strong></td>
+                            <td>Wouter Kool</td>
+                            <td class="number-cell">2.54</td>
+                            <td class="number-cell">22.33</td>
+                            <td class="number-cell diff-negative"><strong>-19.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">39</td>
+                            <td class="rank-cell">64</td>
+                            <td class="number-cell diff-positive"><strong>+25</strong></td>
+                            <td>Noel Redmond</td>
+                            <td class="number-cell">2.53</td>
+                            <td class="number-cell">25.15</td>
+                            <td class="number-cell diff-negative"><strong>-22.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">40</td>
+                            <td class="rank-cell">13</td>
+                            <td class="number-cell diff-negative"><strong>-27</strong></td>
+                            <td>Mike Ray</td>
+                            <td class="number-cell">2.53</td>
+                            <td class="number-cell">32.48</td>
+                            <td class="number-cell diff-negative"><strong>-30.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">41</td>
+                            <td class="rank-cell">23</td>
+                            <td class="number-cell diff-negative"><strong>-18</strong></td>
+                            <td>çdm Huszrik</td>
+                            <td class="number-cell">2.50</td>
+                            <td class="number-cell">29.54</td>
+                            <td class="number-cell diff-negative"><strong>-27.0</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">42</td>
+                            <td class="rank-cell">44</td>
+                            <td class="number-cell diff-positive"><strong>+2</strong></td>
+                            <td>Sander Brugman</td>
+                            <td class="number-cell">2.47</td>
+                            <td class="number-cell">27.39</td>
+                            <td class="number-cell diff-negative"><strong>-24.9</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">43</td>
+                            <td class="rank-cell">89</td>
+                            <td class="number-cell diff-positive"><strong>+46</strong></td>
+                            <td>Gerald Kuepfer</td>
+                            <td class="number-cell">2.33</td>
+                            <td class="number-cell">23.00</td>
+                            <td class="number-cell diff-negative"><strong>-20.7</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">44</td>
+                            <td class="rank-cell">41</td>
+                            <td class="number-cell diff-negative"><strong>-3</strong></td>
+                            <td>Matt Brown</td>
+                            <td class="number-cell">2.25</td>
+                            <td class="number-cell">27.69</td>
+                            <td class="number-cell diff-negative"><strong>-25.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">45</td>
+                            <td class="rank-cell">59</td>
+                            <td class="number-cell diff-positive"><strong>+14</strong></td>
+                            <td>Patrick Ten Eyck</td>
+                            <td class="number-cell">2.24</td>
+                            <td class="number-cell">25.67</td>
+                            <td class="number-cell diff-negative"><strong>-23.4</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">46</td>
+                            <td class="rank-cell">72</td>
+                            <td class="number-cell diff-positive"><strong>+26</strong></td>
+                            <td>Garret Tracey</td>
+                            <td class="number-cell">2.22</td>
+                            <td class="number-cell">24.56</td>
+                            <td class="number-cell diff-negative"><strong>-22.3</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">47</td>
+                            <td class="rank-cell">68</td>
+                            <td class="number-cell diff-positive"><strong>+21</strong></td>
+                            <td>Tyson Kuepfer</td>
+                            <td class="number-cell">2.17</td>
+                            <td class="number-cell">24.97</td>
+                            <td class="number-cell diff-negative"><strong>-22.8</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">48</td>
+                            <td class="rank-cell">56</td>
+                            <td class="number-cell diff-positive"><strong>+8</strong></td>
+                            <td>George McCarthy</td>
+                            <td class="number-cell">2.14</td>
+                            <td class="number-cell">26.33</td>
+                            <td class="number-cell diff-negative"><strong>-24.2</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">49</td>
+                            <td class="rank-cell">70</td>
+                            <td class="number-cell diff-positive"><strong>+21</strong></td>
+                            <td>Ehren Lewis</td>
+                            <td class="number-cell">2.05</td>
+                            <td class="number-cell">24.69</td>
+                            <td class="number-cell diff-negative"><strong>-22.6</strong></td>
+                        </tr>
+
+                        <tr class="">
+                            <td class="rank-cell">50</td>
+                            <td class="rank-cell">81</td>
+                            <td class="number-cell diff-positive"><strong>+31</strong></td>
+                            <td>Brayden Kelner</td>
+                            <td class="number-cell">2.03</td>
+                            <td class="number-cell">23.47</td>
+                            <td class="number-cell diff-negative"><strong>-21.4</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all tab buttons
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Mark button as active
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
